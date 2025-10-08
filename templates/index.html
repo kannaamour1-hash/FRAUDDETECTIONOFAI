@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for background and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Gradient background */
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl space-y-6">
+
+        <!-- Title -->
+        <h1 class="text-3xl font-extrabold text-gray-800 text-center flex items-center justify-center space-x-2">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-9 5h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <span>Credit Card Fraud Detector</span>
+        </h1>
+        
+        <p class="text-center text-sm text-gray-500">
+            Enter the four feature values (V1, V2, V3, and Amount) to check the transaction legitimacy.
+        </p>
+
+        <!-- Prediction Form -->
+        <form action="/predict" method="post" class="space-y-4">
+            
+            <!-- V1 Input -->
+            <input type="number" step="any" name="V1" placeholder="V1 (Latent Feature 1)" required
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm">
+            
+            <!-- V2 Input -->
+            <input type="number" step="any" name="V2" placeholder="V2 (Latent Feature 2)" required
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm">
+            
+            <!-- V3 Input -->
+            <input type="number" step="any" name="V3" placeholder="V3 (Latent Feature 3)" required
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm">
+            
+            <!-- Amount Input (The specifically requested input) -->
+            <input type="number" step="any" name="Amount" placeholder="Amount ($)" required
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 shadow-sm">
+            
+            <button type="submit"
+                    class="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-xl hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01]">
+                ANALYZE TRANSACTION
+            </button>
+        </form>
+
+        <!-- Prediction Result Display (Jinja template logic used by Flask) -->
+        {% if prediction_text %}
+        <div class="p-5 rounded-lg bg-white border-2 border-dashed border-gray-300 space-y-3 shadow-inner">
+            <h2 class="text-xl font-extrabold text-center {{ color }} animate-pulse">
+                {{ prediction_text }}
+            </h2>
+            <p class="text-xs text-gray-500 text-center">
+                <span class="font-medium">Inputs Used:</span> 
+                V1: {{ inputs.V1 | round(3) }}, 
+                V2: {{ inputs.V2 | round(3) }}, 
+                V3: {{ inputs.V3 | round(3) }}, 
+                Amount: ${{ inputs.Amount | round(2) }}
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
